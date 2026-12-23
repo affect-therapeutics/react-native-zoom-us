@@ -74,7 +74,6 @@ import us.zoom.sdk.MeetingOptions;
 import us.zoom.sdk.MeetingViewsOptions;
 import us.zoom.sdk.JoinMeetingParam4WithoutLogin;
 
-import us.zoom.sdk.VideoQuality;
 import us.zoom.sdk.ChatMessageDeleteType;
 import us.zoom.sdk.InMeetingChatController;
 import us.zoom.sdk.MobileRTCFocusModeShareType;
@@ -1004,8 +1003,6 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   @Override
   public void onAppSignalPanelUpdated(InMeetingAppSignalPanelHandler handler) {}
   @Override
-  public void onSinkMeetingVideoQualityChanged(VideoQuality videoQuality, long userId) {}
-  @Override
   public void onMicrophoneStatusError(InMeetingAudioController.MobileRTCMicrophoneError error) {}
   @Override
   public void onUserAudioTypeChanged(long userId) {}
@@ -1072,9 +1069,6 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   @Override
   public void onFileTransferProgress(ZoomSDKFileTransferInfo info) {}
   @Override
-  @Deprecated
-  public void onCameraControlRequestResult(long userId, boolean isApproved) {}
-  @Override
   public void onCameraControlRequestResult(long userId, CameraControlRequestResult result) {}
   @Override
   public void onMuteOnEntryStatusChange(boolean enable){}
@@ -1082,8 +1076,6 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   public void onMeetingTopicChanged(String topic) {}
   @Override
   public void onMeetingFullToWatchLiveStream(String liveStreamUrl) {}
-  @Override
-  public void onMeetingUserUpdated(long userId) {}
   // Zoom only uses this with a custom meeting UI, so there is no preview to confirm here
   @Override
   public void onMeetingNeedConfirmPreview(InMeetingPreviewHandler handler) {}
