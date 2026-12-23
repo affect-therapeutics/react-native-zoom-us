@@ -1,22 +1,6 @@
 apply plugin: 'com.android.library'
 apply from: 'zoom-meeting-sdk-versions.gradle'
 
-buildscript {
-    repositories {
-        jcenter()
-        maven {
-            url 'https://maven.google.com/'
-            name 'Google'
-        }
-        maven { url 'https://www.jitpack.io' }
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.1.3'
-    }
-}
-
-
 android {
     namespace = 'ch.milosz.reactnative'
     compileSdkVersion 35
@@ -43,7 +27,7 @@ android {
 dependencies {
     implementation 'com.facebook.react:react-native:+' // From node_modules
 
-    implementation 'us.zoom.meetingsdk:zoomsdk:6.6.8'
+    implementation 'us.zoom.meetingsdk:zoomsdk:6.7.5'
 }
 
 // Copied from mobilertc-android-studio/mobilertc/build.gradle and change configurartion `default`->`implementation`

@@ -80,6 +80,7 @@ import us.zoom.sdk.MobileRTCFocusModeShareType;
 import us.zoom.sdk.IRecoverMeetingHandle;
 import us.zoom.sdk.EnumComponentType;
 import us.zoom.sdk.MobileRTCNetworkQuality;
+import us.zoom.sdk.InMeetingAppSignalPanelHandler;
 
 // Please note that SDK initialization and all API call must run in Main Thread.
 // See https://marketplace.zoom.us/docs/sdk/native-sdks/android/mastering-zoom-sdk/sdk-initialization/
@@ -999,6 +1000,8 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   public void onSpotlightVideoChanged(List<Long> userList) {}
   @Override
   public void onSinkPanelistChatPrivilegeChanged(InMeetingChatController.MobileRTCWebinarPanelistChatPrivilege privilege) {}
+  @Override
+  public void onAppSignalPanelUpdated(InMeetingAppSignalPanelHandler handler) {}
   @Override
   public void onSinkMeetingVideoQualityChanged(VideoQuality videoQuality, long userId) {}
   @Override
