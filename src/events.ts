@@ -26,6 +26,8 @@ type IOSStatusExtraEvent =
     | 'MEETING_STATUS_UNLOCKED'
     | 'MEETING_STATUS_JOIN_BO'
     | 'MEETING_STATUS_LEAVE_BO'
+    | 'MEETING_STATUS_JOIN_BACKSTAGE'
+    | 'MEETING_STATUS_LEAVE_BACKSTAGE'
 
 type IOSStatusEvent = AndroidStatusEvent | IOSStatusExtraEvent
 

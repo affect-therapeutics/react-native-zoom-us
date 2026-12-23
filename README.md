@@ -8,7 +8,7 @@ This is a bridge for [ZoomUS Meeting SDK](https://developers.zoom.us/docs/meetin
 
 | Platform | Version       |                                 SDK Url                                           |                                          Changelog                                          |
 | :------: | :------------ | :-------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------: |
-|   iOS    | 6.6.10.30439  | [ZoomSDK](https://github.com/zoom-us-community/zoom-sdk-pods)                     |  [marketplace.zoom.us](https://developers.zoom.us/changelog/meeting-sdk/ios/)               |
+|   iOS    | 7.2.5         | [ZoomMeetingSDK](https://github.com/zoom/meetingsdk-ios)                          |  [marketplace.zoom.us](https://developers.zoom.us/changelog/meeting-sdk/ios/)               |
 | Android  | 6.6.8         | [Zoom Meeting SDK](https://mvnrepository.com/artifact/us.zoom.meetingsdk/zoomsdk) |  [marketplace.zoom.us](https://developers.zoom.us/changelog/meeting-sdk/android/)           |
 
 Tested on Android and iOS: ([See details](https://github.com/mieszko4/react-native-zoom-us#testing))
