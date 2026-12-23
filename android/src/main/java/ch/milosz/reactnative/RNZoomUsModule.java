@@ -35,6 +35,7 @@ import us.zoom.sdk.IMeetingArchiveConfirmHandler;
 import us.zoom.sdk.InMeetingAudioController;
 import us.zoom.sdk.InMeetingChatMessage;
 import us.zoom.sdk.InMeetingEventHandler;
+import us.zoom.sdk.InMeetingPreviewHandler;
 import us.zoom.sdk.InMeetingService;
 import us.zoom.sdk.InMeetingServiceListener;
 import us.zoom.sdk.InMeetingShareController;
@@ -1083,6 +1084,9 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   public void onMeetingFullToWatchLiveStream(String liveStreamUrl) {}
   @Override
   public void onMeetingUserUpdated(long userId) {}
+  // Zoom only uses this with a custom meeting UI, so there is no preview to confirm here
+  @Override
+  public void onMeetingNeedConfirmPreview(InMeetingPreviewHandler handler) {}
   @Override
   public void onChatMessageEditNotification(InMeetingChatMessage msg) {}
   @Override

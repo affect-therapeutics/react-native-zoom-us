@@ -17,7 +17,7 @@ ext.libs = [
         activityKtxVersion: '1.6.1',
         lifecycleCommonJavaVersion: '2.5.1',
 
-        // Compose versions (matches us.zoom.meetingsdk:zoomsdk:6.7.5's published POM)
+        // Compose versions (matches us.zoom.meetingsdk:zoomsdk:7.1.6's published POM)
         coilVersion: '2.3.0',
         composeLifecycleVersion: '2.9.4',
         composeMaterial3Version: '1.5.0-alpha07',
