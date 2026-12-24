@@ -35,6 +35,7 @@ import us.zoom.sdk.IMeetingArchiveConfirmHandler;
 import us.zoom.sdk.InMeetingAudioController;
 import us.zoom.sdk.InMeetingChatMessage;
 import us.zoom.sdk.InMeetingEventHandler;
+import us.zoom.sdk.InMeetingPreviewHandler;
 import us.zoom.sdk.InMeetingService;
 import us.zoom.sdk.InMeetingServiceListener;
 import us.zoom.sdk.InMeetingShareController;
@@ -73,13 +74,13 @@ import us.zoom.sdk.MeetingOptions;
 import us.zoom.sdk.MeetingViewsOptions;
 import us.zoom.sdk.JoinMeetingParam4WithoutLogin;
 
-import us.zoom.sdk.VideoQuality;
 import us.zoom.sdk.ChatMessageDeleteType;
 import us.zoom.sdk.InMeetingChatController;
 import us.zoom.sdk.MobileRTCFocusModeShareType;
 import us.zoom.sdk.IRecoverMeetingHandle;
 import us.zoom.sdk.EnumComponentType;
 import us.zoom.sdk.MobileRTCNetworkQuality;
+import us.zoom.sdk.InMeetingAppSignalPanelHandler;
 
 // Please note that SDK initialization and all API call must run in Main Thread.
 // See https://marketplace.zoom.us/docs/sdk/native-sdks/android/mastering-zoom-sdk/sdk-initialization/
@@ -1000,7 +1001,7 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   @Override
   public void onSinkPanelistChatPrivilegeChanged(InMeetingChatController.MobileRTCWebinarPanelistChatPrivilege privilege) {}
   @Override
-  public void onSinkMeetingVideoQualityChanged(VideoQuality videoQuality, long userId) {}
+  public void onAppSignalPanelUpdated(InMeetingAppSignalPanelHandler handler) {}
   @Override
   public void onMicrophoneStatusError(InMeetingAudioController.MobileRTCMicrophoneError error) {}
   @Override
@@ -1068,9 +1069,6 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   @Override
   public void onFileTransferProgress(ZoomSDKFileTransferInfo info) {}
   @Override
-  @Deprecated
-  public void onCameraControlRequestResult(long userId, boolean isApproved) {}
-  @Override
   public void onCameraControlRequestResult(long userId, CameraControlRequestResult result) {}
   @Override
   public void onMuteOnEntryStatusChange(boolean enable){}
@@ -1078,8 +1076,9 @@ public class RNZoomUsModule extends ReactContextBaseJavaModule implements ZoomSD
   public void onMeetingTopicChanged(String topic) {}
   @Override
   public void onMeetingFullToWatchLiveStream(String liveStreamUrl) {}
+  // Zoom only uses this with a custom meeting UI, so there is no preview to confirm here
   @Override
-  public void onMeetingUserUpdated(long userId) {}
+  public void onMeetingNeedConfirmPreview(InMeetingPreviewHandler handler) {}
   @Override
   public void onChatMessageEditNotification(InMeetingChatMessage msg) {}
   @Override

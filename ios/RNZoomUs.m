@@ -100,7 +100,8 @@ RCT_EXPORT_METHOD(
       disableClearWebKitCache = [[settings objectForKey:@"disableClearWebKitCache"] boolValue];
     }
 
-    [[MobileRTC sharedRTC] setLanguage:settings[@"language"]];
+    // Don't call setLanguage: here. In Zoom 7.2.5 it always throws (unrecognized selector
+    // -[ZPPTAppHelperAdapter setLanguageID:]), so Zoom's UI follows the device language.
 
     MobileRTCAuthService *authService = [[MobileRTC sharedRTC] getAuthService];
     if (authService)
@@ -512,16 +513,23 @@ RCT_EXPORT_METHOD(removeListeners : (NSInteger)count) {
         case MobileRTCMeetingState_LeaveBO: // only iOS (guessed naming)
             result = @"MEETING_STATUS_LEAVE_BO";
             break;
+        case MobileRTCMeetingState_JoinBackstage: // only iOS (guessed naming)
+            result = @"MEETING_STATUS_JOIN_BACKSTAGE";
+            break;
+        case MobileRTCMeetingState_LeaveBackstage: // only iOS (guessed naming)
+            result = @"MEETING_STATUS_LEAVE_BACKSTAGE";
+            break;
 
         default:
-            [NSException raise:NSGenericException format:@"Unexpected state."];
+            // Zoom adds states between releases, so an unknown one must not crash the app.
+            result = @"MEETING_STATUS_UNKNOWN";
     }
 
     return result;
 }
 
-- (void)onMeetingStateChange:(MobileRTCMeetingState)state {
-  NSLog(@"onMeetingStatusChanged, meetingState=%d", state);
+- (void)onMeetingStateChange:(MobileRTCMeetingState)state withResult:(NSInteger)result {
+  NSLog(@"onMeetingStatusChanged, meetingState=%lu, result=%zd", (unsigned long)state, result);
 
   NSString* statusString = [self formatStateToString:state];
   [self sendEventWithName:@"MeetingEvent" event:@"success" status:statusString];
