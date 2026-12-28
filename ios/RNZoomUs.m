@@ -535,6 +535,10 @@ RCT_EXPORT_METHOD(removeListeners : (NSInteger)count) {
   [self sendEventWithName:@"MeetingEvent" event:@"success" status:statusString];
   [self sendEventWithName:@"MeetingStatus" event:statusString];
 
+  // Zoom's chat image viewer is see-through and its window has no background, so without this
+  // the host app shows behind an opened image.
+  [[[MobileRTC sharedRTC] getMeetingService] meetingView].window.backgroundColor = UIColor.blackColor;
+
   if (state == MobileRTCMeetingState_InMeeting && shouldAutoConnectAudio == YES) {
     [self connectAudio];
   }
