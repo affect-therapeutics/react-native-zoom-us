@@ -429,6 +429,8 @@ RCT_EXPORT_METHOD(removeListeners : (NSInteger)count) {
   NSLog(@"nZoomSDKInitializeResult, errorCode=%d", returnValue);
   [self sendEventWithName:@"AuthEvent" event:[self authErrorName:returnValue]];
   if(returnValue != MobileRTCAuthError_Success) {
+    // Let the next initialize call authenticate again instead of being skipped.
+    isInitialized = NO;
     initializePromiseReject(
       @"ERR_ZOOM_INITIALIZATION",
       [NSString stringWithFormat:@"Error: %d", returnValue],
