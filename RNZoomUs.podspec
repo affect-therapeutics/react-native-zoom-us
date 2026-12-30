@@ -19,7 +19,7 @@ Pod::Spec.new do |s|
 
   s.static_framework = true
   s.dependency "React"
-  s.dependency "ZoomSDK", '6.6.10.30439'
+  s.dependency "ZoomMeetingSDK", '7.2.5'
 
 end
 

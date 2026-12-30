@@ -5,7 +5,8 @@
 #import <React/RCTBridgeModule.h>
 #endif
 
-#import "RCTEventEmitter.h"
+// RN 0.88 builds React-Core as a prebuilt framework without flat header paths.
+#import <React/RCTEventEmitter.h>
 #import <MobileRTC/MobileRTC.h>
 
 @interface RNZoomUs : RCTEventEmitter<RCTBridgeModule, MobileRTCAuthDelegate, MobileRTCMeetingServiceDelegate>

@@ -3,7 +3,7 @@
   "version": "17.0.0",
   "description": "React-native bridge for ZoomUs SDK",
   "homepage": "https://github.com/mieszko4/react-native-zoom-us",
-  "main": "index",
+  "main": "index.js",
   "types": "index.d.ts",
   "scripts": {
     "prepack": "npx tsc --noEmit false",
